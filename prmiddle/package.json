@@ -11,7 +11,7 @@
     "startdist": "node dist/binwww/server.js ./",
     "start-local": "cross-env NODE_ENV=local node ./bin/www",
     "build:clean": "rimraf dist",
-    "build:copy": "mkdirp dist/binwww && ncp ./binwww dist/binwww && shx cp tsconfig.json .env dist/ && shx cp prodpackage.json dist/package.json",
+    "build:copy": "mkdirp dist/binwww && ncp ./binwww dist/binwww && shx cp .env dist/ && shx cp prodpackage.json dist/package.json",
     "build:models": "mkdirp dist/binwww/models && ncp ./binwww/models dist/binwww/models",
     "build:middle": "node --eval \"console.log('generating middlePart')\"",
     "build": "run-s build:clean build_web build:copy build:models build:middle postbuild",
