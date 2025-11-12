@@ -1,0 +1,8 @@
+<mvc:View controllerName="com.supersoft1984.prapp.controller.App" xmlns:mvc="sap.ui.core.mvc" displayBlock="true" xmlns="sap.m">
+    <Page title="Detail">
+        <content>test
+        <Button text="{i18n>result}" press="navToResult" class="sapUiTinyMargin"/>
+					
+        </content>
+    </Page>
+</mvc:View>

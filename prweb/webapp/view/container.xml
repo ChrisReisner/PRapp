@@ -1,0 +1,32 @@
+      <Label text="CheckinAnmeldung zum Pudelrennen " />
+            <Label text="Für Pudel und Nichtpudel " />
+
+            <Label text="Hiermit melde ich meinen Hund an : " />
+
+ 
+ 
+         <Label
+                design="Bold"
+                text="{i18n>PoodleCheckInSexLabel}"
+                labelFor="sexInput"
+            />
+            <Input
+                id="sexInput"
+                placeholder="{i18n>PoodleCheckInSex}"
+                showSuggestion="true"
+                showValueHelp="true"
+                valueHelpRequest=".onValueSexHelpRequest"
+                suggestionItems="{/SexCollection}"
+            >
+                <suggestionItems>
+                    <core:Item text="{Name}" />
+                </suggestionItems>
+            </Input>
+            <ComboBox
+                items="{ path: '/SexCollection', sorter: { path: 'Name' } }"
+            >
+                <core:Item
+                    text="{Name}"
+                    key="{key}"
+                />
+            </ComboBox>

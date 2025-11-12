@@ -1,0 +1,35 @@
+[
+	{
+		"DogID": 1,
+		"Name": "Grisu",
+		"StableName": "vom Bärenschloss",
+		"Address": "Marie-Juchacz-Allee 179a",
+		"City": "Ludwigshafen",
+		"PostalCode": "67067",
+		"Country": "Deutschland",
+		"HomePhone": "152xxx",
+		"ResumeID": 1,
+		"Resume" : {
+			"__deferred": {
+				"uri": "/here/goes/your/serviceUrl/Employees(1)/Resume"
+			}
+		}
+	},
+	{
+		"DogID": 2,
+		"Name": "Aria",
+		"StableName": "vom windigen Häusschen",
+		"Address": "Marie-Juchacz-Allee 179a",
+		"City": "Ludwigshafen",
+		"PostalCode": "67067",
+		"Country": "Deutschland",
+		"HomePhone": "152xxx",
+		"ResumeID": 1,
+		"Resume" : {
+			"__deferred": {
+				"uri": "/here/goes/your/serviceUrl/Employees(2)/Resume"
+			}
+		}
+	}
+	
+]

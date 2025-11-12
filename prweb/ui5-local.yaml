@@ -1,0 +1,36 @@
+specVersion: '3.2'
+metadata:
+  name: prapp
+type: application
+framework:
+  name: OpenUI5
+  version: "1.141.0"
+  libraries:
+    - name: sap.f
+    - name: sap.m
+    - name: sap.ui.layout
+    - name: sap.tnt
+    - name: sap.ui.core
+    - name: themelib_sap_horizon
+    #- name: themelib_sap_belize
+
+
+
+---
+specVersion: '2.1'
+kind: extension
+type: project-shim
+metadata:
+  name: npm # this can be your project shim name
+shims:
+  configurations:
+    pdf-creator-node:
+      specVersion: '3.0'
+      type: module # Use module type
+      metadata:
+        name: pdf-creator-node
+      resources:
+        configuration:
+          paths:
+            /resources/com/supersoft1984/prapp/npm/pdf-creator-node/: ''  # location where modules are stored
+

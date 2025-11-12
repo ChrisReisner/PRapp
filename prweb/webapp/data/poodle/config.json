@@ -1,0 +1,68 @@
+{
+	"SexCollection": [
+		{
+			"sexId": 0,
+			"Name": "male",
+			"key": "poodle.male"
+		},
+		{
+			"sexId": 1,
+			"Name": "female",
+			"key": "poodle.female"
+		}
+	],
+
+	"AgeCollection": [
+		{
+			"ageId": 0,
+			"ageUpTo": "1",
+			"key": "poodle.Age.baby"
+		},
+		{
+			"ageId": 1,
+			"ageUpTo": "7",
+			"key": "Poodle.Age.openclass"
+		}
+		,
+		{
+			"ageId": 2,
+			"ageUpTo": "",
+			"key": "Poodle.Age.senior"
+		}
+	],
+
+	"PoodleCollection": [
+		{
+			"DogID": 1,
+			"Name": "Grisu",
+			"StableName": "vom Bärenschloss",
+			"Address": "Marie-Juchacz-Allee 179a",
+			"City": "Ludwigshafen",
+			"PostalCode": "67067",
+			"Country": "Deutschland",
+			"HomePhone": "152xxx",
+			"ResumeID": 1,
+			"Resume": {
+				"__deferred": {
+					"uri": "/here/goes/your/serviceUrl/Employees(1)/Resume"
+				}
+			}
+		},
+		{
+			"DogID": 2,
+			"Name": "Aria",
+			"StableName": "vom windigen Häusschen",
+			"Address": "Marie-Juchacz-Allee 179a",
+			"City": "Ludwigshafen",
+			"PostalCode": "67067",
+			"Country": "Deutschland",
+			"HomePhone": "152xxx",
+			"ResumeID": 1,
+			"Resume": {
+				"__deferred": {
+					"uri": "/here/goes/your/serviceUrl/Employees(2)/Resume"
+				}
+			}
+		}
+	]
+}

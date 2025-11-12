@@ -1,0 +1,212 @@
+<mvc:View
+    controllerName="com.supersoft1984.prapp.controller.CheckIn"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:tnt="sap.tnt"
+    xmlns:core="sap.ui.core"
+    displayBlock="true"
+>
+    <Page
+        id="PoodleCheckInPage"
+        title="{i18n>PoodleCheckIn}"
+        showNavButton="true"
+        navButtonPress=".onNavBack"
+        class="sapUiResponsiveContentPadding"
+    >
+        <content>
+            <Label
+                design="Bold"
+                text="{i18n>PoodleCheckInTitel}  {path:'/pudelRace', formatter:'.myFormatter'} {path: '/pudelRaceID', formatter:'.myIdFormatter'}"
+            />
+            <FlexBox
+                direction="Row"
+                alignItems="Start"
+                class="sapUiTinyMarginBottom"
+            >
+                <l:VerticalLayout
+                    class="sapUiContentPadding"
+                    width="100%"
+                >
+                    <Label
+                        design="Bold"
+                        text="{i18n>PoodleCheckInNameLabel}"
+                        labelFor="PoodleNameInput"
+                    />
+                    <Input
+                        id="PoodleNameInput"
+                        placeholder="{i18n>PoodleCheckName}"
+                        showSuggestion="false"
+                        showValueHelp="false"
+                        suggestionItems="{/PoodleCollection}"
+                    >
+                        <suggestionItems>
+                            <core:Item text="{Name}" />
+                        </suggestionItems>
+                    </Input>
+                </l:VerticalLayout>
+            </FlexBox>
+
+            <FlexBox
+                direction="Row"
+                alignItems="Start"
+                class="sapUiTinyMarginBottom"
+            >
+                <l:VerticalLayout
+                    class="sapUiContentPadding"
+                    width="100%"
+                >
+                    <Label
+                        design="Bold"
+                        text="{i18n>PoodleCheckInCatLabel}"
+                        labelFor="catInput"
+                    />
+
+                    <RadioButtonGroup
+                        id="CatInput"
+                        columns="5"
+                    >
+                        <RadioButton
+                            text="{i18n>PoodleCheckInCatToy}"
+                            selected="true"
+                        />
+                        <RadioButton text="{i18n>PoodleCheckInCatZwerg}" />
+                        <RadioButton text="{i18n>PoodleCheckInCatKlein}" />
+                        <RadioButton text="{i18n>PoodleCheckInCatGross}" />
+                        <RadioButton text="{i18n>PoodleCheckInCatNoPoodle}" />
+                    </RadioButtonGroup>
+                </l:VerticalLayout>
+            </FlexBox>
+
+            <FlexBox
+                alignItems="Center"
+                justifyContent="Start"
+            >
+                <l:VerticalLayout
+                    class="sapUiContentPadding"
+                    width="100%"
+                >
+                    <Label
+                        design="Bold"
+                        text="{i18n>PoodleCheckInSexLabel}"
+                        labelFor="sexInput"
+                    />
+                    <RadioButtonGroup
+                        id="sexInput"
+                        columns="3"
+                    >
+                        <RadioButton
+                            text="{i18n>PoodleCheckInSexMale}"
+                          
+                        />
+                        <RadioButton text="{i18n>PoodleCheckInSexFemale}" />
+                        <RadioButton text="{i18n>PoodleCheckInSexThird}"    selected="true" editable="false" />
+                    </RadioButtonGroup>
+                </l:VerticalLayout>
+            </FlexBox>
+
+            <FlexBox
+                alignItems="Center"
+                justifyContent="Start"
+            >
+                <l:VerticalLayout
+                    class="sapUiContentPadding"
+                    width="100%"
+                >
+                    <Label
+                        design="Bold"
+                        text="{i18n>PoodleCheckInAgeLabel}"
+                        labelFor="ageInput"
+                    />
+                    <RadioButtonGroup
+                        id="ageInput"
+                        columns="3"
+                    >
+                        <RadioButton text="{i18n>PoodleCheckInAgeJunior}" />
+                        <RadioButton
+                            text="{i18n>PoodleCheckInAgeNormal}"
+                            selected="true"
+                        />
+                        <RadioButton text="{i18n>PoodleCheckInAgeSenior}" />
+                    </RadioButtonGroup>
+                </l:VerticalLayout>
+            </FlexBox>
+
+            <Panel headerText="{i18n>PoodleCheckInOwnerPanel}">
+                <Label
+                    design="Bold"
+                    text="{i18n>PoodleCheckInOwnerLabel}"
+                    labelFor="OwnerNameInput"
+                />
+                <Input
+                    id="OwnerNameInput"
+                    placeholder="{i18n>PoodleCheckInOwnerName}"
+                    showSuggestion="false"
+                    showValueHelp="false"
+                    suggestionItems="{/OwnerCollection}"
+                >
+                    <suggestionItems>
+                        <core:Item text="{Name}" />
+                    </suggestionItems>
+                </Input>
+
+                <FlexBox
+                    direction="Row"
+                    alignItems="Start"
+                    class="sapUiTinyMarginBottom"
+                >
+                    <Text
+                        text="Color Scheme 8"
+                        class="sapUiTinyMarginEnd"
+                    />
+                    <tnt:InfoLabel
+                        id="il5"
+                        text="Anschrift - next release"
+                        colorScheme="8"
+                        icon="sap-icon://home-share"
+                    />
+                </FlexBox>
+            </Panel>
+            <CheckBox
+                id="CheckInPayment"
+                text="{i18n>PoodleCheckInPayment}"
+            >
+                <layoutData>
+                    <l:GridData
+                        linebreak="true"
+                        indentL="4"
+                        indentM="4"
+                    />
+                </layoutData>
+            </CheckBox>
+        </content>
+
+        <footer>
+            <OverflowToolbar id="otbFooter">
+                <ToolbarSpacer />
+                <Button
+                    id="accept"
+                    type="Accept"
+                    text="{i18n>Accept}"
+                    press="onPress"
+                    ariaDescribedBy="defaultButtonDescription genericButtonDescription"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+                <Button
+                    id="reject"
+                    type="Reject"
+                    text="{i18n>Reject}"
+                    press="onPress"
+                    ariaDescribedBy="defaultButtonDescription genericButtonDescription"
+                >
+                    <layoutData>
+                        <OverflowToolbarLayoutData priority="NeverOverflow" />
+                    </layoutData>
+                </Button>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

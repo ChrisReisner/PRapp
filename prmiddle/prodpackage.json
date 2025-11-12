@@ -1,0 +1,42 @@
+{
+  "name": "prapp-productive",
+  "version": "0.0.1",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "cross-env NODE_ENV=production node binwww/server.js ./",
+    "start:prod": "cross-env NODE_ENV=production node binwww/server.js ./",
+    "start:test": "cross-env NODE_ENV=test node binwww/server.js ./",
+    "start:dist": "node ./dist/bin/www",
+    "start:prmiddle": "node binwww/server.js ./",
+    "startprod": "node binwww/server.js ./",
+    "test": "mocha --recursive --timeout 10000"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "cors": "^2.8.5",
+    "cross-env": "^10.0.0",
+    "debug": "^4.4.0",
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.1.0",
+    "fs-extra": "^11.3.0",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.1",
+    "node-latex": "^3.1.0",
+    "open": "^10.2.0",
+    "serve-index": "^1.9.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "mocha": "^11.7.4",
+    "npm-run-all": "^4.1.5",
+    "run-script-os": "^1.1.6"
+  },
+  "overrides": {
+    "rimraf": "^6.0.1"
+  }
+}

@@ -1,0 +1,31 @@
+<mvc:View
+	controllerName="com.supersoft1984.prapp.controller.Result"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	displayBlock="true">
+	<Page
+				
+				id="PoodleResultPage"
+		title="{i18n>PoodleResult}"
+		showNavButton="true"
+		navButtonPress=".onNavBack"
+		class="sapUiResponsiveContentPadding">
+
+
+					<content>
+
+# Kategogie 
+#....
+
+# Startnummer
+# platz
+# Name
+# Besitzer 						
+#Zeit
+
+
+					</content>
+				</Page>
+			
+		
+</mvc:View>

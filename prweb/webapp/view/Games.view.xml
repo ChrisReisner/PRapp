@@ -1,0 +1,23 @@
+<mvc:View controllerName="com.supersoft1984.prapp.controller.Home"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc" 
+	xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+	xmlns:card="sap.f.cards"
+	xmlns:cssgrid="sap.ui.layout.cssgrid"
+    xmlns:semantic="sap.f.semantic"
+    >
+	<Page titleAlignment="None" showFooter="true" showHeader="false" title="{i18n>homePageTitle}" class="sapUiResponsiveContentPadding">
+
+
+<!-- aktuelles Game-->
+
+<!-- GameListe -->
+
+        <footer>
+            <OverflowToolbar>
+                <Button type="Ghost" icon="sap-icon://home" text="{i18n>homeButtonText}" press=".onHomeButtonClicked"/>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self' thor  *  ui5-icon:; script-src 'self'  sdk.openui5.org code.jquery.com cdn.jsdelivr.net * 'unsafe-inline' 'unsafe-eval'; img-src 'self' ui5-icon: ;style-src 'self' 'unsafe-inline'">
+    <meta name="Description" content="Pudelerennen">
+    <link rel="stylesheet" href="prapp.css">
+	<link rel="icon" type="image/png" href="mimes/pudelrennen.ico" />
+
+	<title>Pudel Rennen</title>
+     <!--  Theme : sap_horizon_dark ,sap_belize, Quartz -->
+   	<script id="sap-ui-bootstrap"
+		src="resources/sap-ui-core.js"
+		data-sap-ui-theme="sap_horizon"
+        data-sap-ui-xx-waitForTheme="true" 
+        data-sap-ui-libs="sap.m" 
+        data-sap-ui-resourceroots='{
+			"com.supersoft1984.prapp": "./"
+		}'
+		data-sap-ui-oninit="module:com/supersoft1984/prapp/initMockServer"
+		data-sap-ui-compatVersion="edge"
+        data-sap-ui-preload="async" 
+		data-sap-ui-async="true"
+        data-sap-ui-frameOptions="allow"
+        data-sap-ui-xx-componentPreload=off
+        data-sap-ui-xx-debugRendering=on
+        >
+	</script>
+     <script type="text/javascript" src="index.js"></script>
+</head>
+<body class="sapUiBody sapUiSizeCozy sapUiSizeCompact">
+    <div id="content"></div>
+	<div data-sap-ui-component data-name="com.supersoft1984.prapp" data-id="container" data-settings='{"id" : "container"}'></div>
+    <!--
+    <script id="sap-ui-bootstrap" src="resources/sap-ui-core.js"
+        data-sap-ui-oninit="module:sap/ui/core/ComponentSupport"
+        data-sap-ui-theme="sap_fiori_3" data-sap-ui-xx-bindingSyntax="complex"
+        />
+    </script>
+-->
+</body>
+</html>

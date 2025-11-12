@@ -1,0 +1,286 @@
+
+#NPM 
+npm i @ui5/cli to update 
+
+#prweb 
+
+siehe auch https://bestofui5.org/#
+
+to think of: https://bestofui5.org/#/packages/ui5-tooling-stringreplace
+https://github.com/SAP/openui5-website/blob/master/docs/CommunityProjects.md
+ext. lib einbinden : https://www.ososoft.de/blog/externe-bibliotheken-in-sap-ui5-einbinden
+https://www.passportjs.org/docs/
+Builder
+
+Ziel des Builders ist es eine transportfähige und für die Produktive Nutzung Offline mögliche Versionm zu bauen
+
+
+Dotenv ist eine Node.js-Dienstprogramm-Bibliothek, die Umgebungsvariablen in der Anwendung verwaltet und sensible Konfigurationsvariablen schützt. Dotenv hilft der Anwendung auch, die Zwölf-Faktoren-Methode beim Speichern von Umgebungsvariablen zu befolgen. Wenn du die Dotenv-Bibliothek frühzeitig konfigurierst, werden die Umgebungsvariablen automatisch von .env nach provess.env übertragen.
+https://kinsta.com/de/blog/node-js-bibliotheken/
+
+- "npm run build" um eine lokale Instanz zu erzeugen, aktuell genutzte Version 
+greift auf das parallele ? Generieren von prweb und pr middle zurück
+
+Die ZielAnwendung packt beide Applikationen zusammen
+Die Prweb-anwendung wird kompressiert ins Verzeichnis webapp gechrieben und von dem Webserver static geroutet
+
+ - "npm run build_ui5_test" UI5 Alternative  , nochnicht ausrecihend getested
+
+Aber : 
+ Konsumieren der SAP UI Ressorcen .... Online versus Offline 
+ --> für produktiv benötigen wir di Offline version... 
+ Fürs Entwickeln könnten wir die Online Version holen ..
+
+
+ Security policies sind immer ein Thema
+
+
+ (Entwicklung 1 (copy ressources Folder to webapp )) with moced data
+
+ http://192.168.7.29:8000/#/poodles
+
+webapp/PRapp/prweb$ npm run startcrlocal
+
+build needed  after every chane
+PRapp/prweb$ npm run startsaplocal
+
+
+#Testen 
+
+
+-npm startcrlocal  fürs local entwicklen (kopieren der resource Folder nach webapp .Nicht vergessen vor dem Neu build das zielverzewichnis wieder zu löschen)
+-npm startsaplocal  fürs ansehen der generierten app im Folder dist 
+
+
+#Datenbank. 
+Der Servie wirdin die kontroller ebene eingebaut. Ein eigenes modul wirft Kpmplexitätstthemen auf.
+NeDB
+https://makesmart.net/blog/read/nedb-eine-mongodb-aehnliche-dateibasierte-datenbank-fuer-javascript
+
+
+#prmiddle 
+  server.js steuert die Antworten des Servers
+
+
+#Dokumentation über scripte 
+Scripte 
+Alle im HV liegenden Dateien sind nötig 
+    ui5yaml für BuildProzess 
+    neo-app.json
+
+
+Debugging of the app :
+
+sap-ui-debug=true
+---
+express
+set DEBUG=myapp:* & npm start
+Linux: DEBUG=myapp:* npm start
+
+
+Packages
+
+1. Version 
+// Package für UI% Build 
+    "@sap/ux-ui5-tooling":"^1.10.6",
+
+
+    "@sapui5/ts-types": "^1.84.20",
+    "@ui5/cli": "^3.5.0",
+    "@ui5/fs": "^2.0.6",
+    "@ui5/logger": "^2.0.1",
+    "jsdoc": "^3.6.7",
+    "@openui5/sap.m": "^1.117.1",
+    "@openui5/themelib_sap_fiori_3": "^1.117.1",
+
+    //ServerPart für OData Service
+    "express": "~4.16.1",
+
+    "rimraf": "3.0.2",
+    "ui5-task-zipper": "^0.3.1",
+    "ui5-jsdoc-generator": "^0.9.4",
+    "mbt" :  "^1.2.4",
+    "fiori-tools": "1.1.8",
+    "npm-run-all": "^4.1.5",
+
+    "cookie-parser": "~1.4.4",
+    "debug": "~2.6.9",
+   
+    "http-errors": "~1.6.3",
+    "jade": "~1.11.0",
+    "local-web-server": "^5.3.0",
+        "morgan": "~1.9.1",
+    "path": "^0.12.7"
+
+  },  
+  
+  
+  // gemhttps://help.sap.com/docs/web-ide/sap-web-ide-full-stack/run-ui5-build
+  "devDependencies": {
+    "@ui5/cli": "^3.5.0",
+    "@sap/ui5-builder-webide-extension": "1.0.2"
+  },
+
+
+
+
+Nicht in der Package : 
+
+    "@openui5/sap.ui.core": "^1.117.1",  
+  weil dependencies in der ui5 yaml...
+
+
+
+  "ui5": {
+    "dependencies": [
+        "@sap/ux-ui5-tooling",
+        "ui5-task-zipper",
+        "mbt"
+    ]
+}
+
+
+aus Camelot :
+
+ "dependencies": {
+    "@sap/xsenv": "^3.4.0",
+    "body-parser": "^1.15.0",
+    "cookie-parser": "^1.4.0",
+    "debug": "^2.2.0",
+ 
+    "helmet": "^3.18.0",
+    "http": "0.0.0",
+    "morgan": "^1.7.0",
+    "node-cron": "^3.0.2",
+    "node-schedule": "^1.3.3",
+    "npm": "^9.1.2",
+    "pug": "^3.0.2",
+    "request": "^2.88.0",
+    "request-promise": "^4.2.6",
+    "serve-favicon": "^2.3.0"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "devDependencies": {
+    "eslint": "^7.14.0",
+    "eslint-config-airbnb-base": "^14.2.1",
+    "eslint-plugin-import": "^2.22.1",
+    "pm2": "^5.1.2"
+  }
+}
+
+
+
+Routing : 
+https://erpcou.ch/sap-ui5-routing-einfach-erklaert/
+manifest.json in der Webapp Verzeichnisstruktur
+
+
+DOCS :
+https://integrtr.com/project-shims-using-npm-modules-with-ui5/
+
+
+test : http://localhost:8080/test-resources/testsuite/testframe.html#../../data/docs/first.html
+
+
+
+PIPER : 
+Jenkindsfile +  .pipeline/config.yaml
+
+config.yaml :
+https://github.com/SAP/jenkins-library/blob/master/resources/default_pipeline_environment.yml
+
+
+  ---------------------Javascript ----------------
+
+import { Router } from 'express';
+import { ui5Proxy } from '@sap-ux/ui5-proxy-middleware';
+
+const router = Router();
+router.use("/resources/", ui5Proxy({ path: "/", url: "https://ui5.sap.com"})/*, options, filter*/);
+}
+
+
+--------------------------Decisions ----------------------------------------
+prmiddel als NodeJs applikation 
+unter Verwendung von PM2 , da keine config
+https://stackoverflow.com/questions/54169543/how-to-prepare-nodejs-for-production#54169798
+
+Keine mulittargets /mbt builds 
+
+
+sudo npm install -g pm2
+pm2 startup systemd
+sudo env PATH=$PATH:/usr/bin /usr/lib/node_modules/pm2/bin/pm2 startup systemd -u sammy --hp /home/sammy
+
+
+
+https://openui5.blogspot.com/p/nodejs.html
+
+
+
+
+Für deployment : 
+
++ Auspacken 
+tar -xf *.tar --force-local
+npm i --production 
+npm run startprod
+
+
+
+index.html : 
+
+https://wiki.selfhtml.org/wiki/Sicherheit/Content_Security_Policy
+
+
+Boot strp : 
+
+src="https://sdk.openui5.org/resources/sap-ui-core.js"
+src="resources/sap-ui-core.js"
+
+
+Architekur
+
+
+Pipelin : 
+
+Deploy auf Test und Prod 
++ Mit Builden wird eine Produktive Verison erzeugt, 
+als Tar file abgespsichert und nach ftpRep2=/docker/nodestuff/app/repo kopiert.
+sie wird nach Test ausgepckt.
+
+Eine fulload der angepassten (mit conf versehenen) Anwendung ist nimmer nötig.
+
+Für Prod wird das unter ftpRep2=/docker/nodestuff/app/repo abgelegte Archiv auf die Produktion kopiert und dort ausgepackt :
+
+
+Vernindungen und Users
+
+Dateiabalge Jumbo : Ftp gitcrunshee (User PW)
+Datei ausführungJumbo SCP gitcrunshee (user PW + known hosts)
+
+
+known hosts : 
+https://www.howtouselinux.com/post/ssh-known_hosts-file#Add_public_key_to_known_hosts_manually
+
+ssh-keygen -R server4.example.com -f ~/.ssh/known_hosts
+ssh-keyscan -t rsa Runner >> /Datengrab/thorgitrepo/webapp/PRapp/conf/known_hosts
+ssh-keyscan -H 192.168.7.10 >> /Datengrab/thorgitrepo/webapp/PRapp/conf/known_hosts
+
+extractoren sichern
+
+
+Database Couch DB 
+
+https://mariushosting.com/synology-30-second-portainer-install-using-task-scheduler-docker/
+
+to go to prod : 
+
+http://192.168.7.10:8081/job/Develop/job/prapp_prod/build?token=fer783r327r2hrnh298rzrhhnub3
+
+
+
+check :
+https://www.digitalocean.com/community/tutorials/how-to-work-with-zip-files-in-node-js

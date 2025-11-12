@@ -1,0 +1,11 @@
+{
+    "input": "webapp/*.html",
+    "output": "dist/",
+    "plugins": {
+        "posthtml-modules": {
+            "root": "./webapp",
+            "initial": true
+        },
+        "htmlnano": {}
+    }
+}

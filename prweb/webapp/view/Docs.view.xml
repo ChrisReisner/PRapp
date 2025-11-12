@@ -1,0 +1,18 @@
+<mvc:View
+	controllerName="com.supersoft1984.prapp.controller.Docs"
+	xmlns="sap.m"
+	xmlns:mvc="sap.ui.core.mvc"
+	displayBlock="true">
+	
+					<Page
+					id="PoodleDocPage"
+		title="{i18n>PoodleDocs}"
+		showNavButton="true"
+		navButtonPress=".onNavBack"
+		class="sapUiResponsiveContentPadding">
+					<content>
+				
+					</content>
+				</Page>
+			
+</mvc:View>

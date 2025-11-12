@@ -1,0 +1,25 @@
+@font-face {
+  font-family: icomoon;
+  src: url('icomoon.woff2?5qvb9g') format('woff2'),
+       url('icomoon.woff?5qvb9g') format('woff'),
+       url('icomoon.ttf?5qvb9g') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap; /* Zeigt Text an, während die Schriftart lädt */
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  font-family: icomoon, sans-serif !important;
+  speak: none;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-microwave::before { content: "\e900"; }  /* ::before statt :before */
+.icon-oven::before { content: "\e901"; }        /* ::before statt :before */
+.icon-refrigerator::before { content: "\e902"; } /* ::before statt :before */

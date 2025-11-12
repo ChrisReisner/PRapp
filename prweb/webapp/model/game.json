@@ -1,0 +1,18 @@
+[
+    {
+        "key": "ID",
+        "Name": "Name",
+        "State": "State",
+        "Winner": "Winner"
+    },
+    {
+        "State": [
+            "begin",
+            "invitatioo",
+            "booking",
+            "Running",
+            "ceremony",
+            "closed"
+        ]
+    }
+]

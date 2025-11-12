@@ -1,0 +1,77 @@
+<mvc:View controllerName="com.supersoft1984.prapp.controller.Home"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:f="sap.f"
+    xmlns:core="sap.ui.core"
+    xmlns:card="sap.f.cards"
+    xmlns:cssgrid="sap.ui.layout.cssgrid"
+    xmlns:semantic="sap.f.semantic">
+    <Page titleAlignment="None" showFooter="true" showHeader="false" title="{i18n>homePageTitle}" class="sapUiResponsiveContentPadding">
+        <content>
+            <Button text="{i18n>iWantToNavigate}" icon="sap-icon://home" class="sapUiTinyMargin"/>
+            <Button text="{i18n>checkIn}" icon="sap-icon://visits" press=".navToCheckIn" class="sapUiTinyMargin"/>
+            <Button text="{i18n>race}" icon="sap-icon://physical-activity" press=".navToRace" class="sapUiTinyMargin"/>
+            <Button text="{i18n>poodles}" icon="sap-icon://group" press=".navToPoodles" class="sapUiTinyMargin"/>
+            <Button text="{i18n>runner}" icon="sap-icon://physical-activity" press=".navToRace" class="sapUiTinyMargin" />
+            <Button text="{i18n>result}" icon="sap-icon://competitor" press=".navToResult" class="sapUiTinyMargin"/>
+            <Button text="{i18n>docs}" icon="sap-icon://print" press=".navToDocs" class="sapUiTinyMargin"/>
+            <!-- <Button id="displayNotFoundBtn" text="{i18n>NotFound.description}" press=".onDisplayNotFound" class="sapUiTinyMargin"/>
+            -->
+
+            <Panel id="quickViewCardContainer" width="auto" height="auto">
+                <f:Card class="sapUiResponsiveMargin carousalCards" width="300px" id="shortTicketOverview">
+                    <f:header>
+                        <cards:Header xmlns:cards="sap.f.cards" title="{i18n>ticketOverview}" subtitle="{i18n>ticketDetailOverview}" statusText="" press="onTicketOverview" />
+                    </f:header>
+                    <f:content>
+                        <Table id="cardsLayout" showSeparators="Inner" items="{
+					path: '/PoodleCollection'
+				}" itemPress="onListItemPress">
+                            <columns>
+                                <Column width="auto">
+                                    <!--Text text="Product" -->
+                                </Column>
+                                <Column width="88px">
+                                    <!--Text text="Supplier" -->
+                                </Column>
+                            </columns>
+                            <items>
+                                <ColumnListItem vAlign="Middle" type="Navigation">
+                                    <cells>
+                                        <Title titleStyle="H4" level="H4" wrapping="true" text="{i18n>checkIn}" />
+                                        <VBox alignContent="Start" alignItems="Start" justifyContent="Start" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+                                            <Title level="H3" text="{PoodleCollection>name}"/>
+                                        </VBox>
+                                    </cells>
+                                    <cells>
+                                        <Title titleStyle="H4" level="H4" wrapping="true" text="{tickets>subject}" />
+                                        <VBox alignContent="Start" alignItems="Start" justifyContent="Start" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom">
+                                            <Title level="H3" text="{/PoodleCollection>name}"/>
+                                            <ObjectStatus text="{path: 'tickets>priority',
+                                                                    formatter:'.formatter.servicePriorityText'}" state="{path:'tickets>priority',
+                                                                    formatter:'.formatter.servicePriority'}"/>
+                                            <ObjectStatus text="{path: 'tickets>ZStatus',
+                                                                    formatter:'.formatter.fsmStatusText'}" icon="{path:'tickets>ZStatus',
+                                                                                                                formatter:'.formatter.statusIcon'}"/>
+                                            <ProgressIndicator class="sapUiSmallMarginBottom" percentValue="{path:'tickets>ZStatus',
+                                                            formatter:'.formatter.ticketProgress'}" showValue="false" state="None" />
+                                        </VBox>
+                                    </cells>
+                                </ColumnListItem>
+                            </items>
+                        </Table>
+
+                    </f:content>
+                </f:Card>
+                <Button class="sapUiSmallMarginBottom sapUiTinyMarginBeginEnd sapUiResponsiveMargin sapUiResponsive blue" text="{i18n>newTicket}" press="onTicketCreation" icon="sap-icon://sys-add" width="230px" />
+            </Panel>
+        </content>
+        <footer>
+            <OverflowToolbar>
+                <Button type="Ghost" icon="sap-icon://home" text="{i18n>homeButtonText}" press=".onHomeButtonClicked" width="150px" />
+                <ToolbarSpacer/>
+                <Button type="Ghost" text="{i18n>about}" press="onAboutDialog" icon="sap-icon://message-information" width="150px" />
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

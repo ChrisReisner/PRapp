@@ -1,0 +1,29 @@
+{
+  "customSyntax": "postcss-scss",
+  "extends": "stylelint-config-standard-scss",
+  "rules": {
+    "at-rule-no-unknown": null,
+    "scss/at-rule-no-unknown": true,
+    "block-no-empty": true,
+    "color-no-invalid-hex": true,
+    "declaration-block-no-duplicate-properties": true,
+    "declaration-block-no-shorthand-property-overrides": true,
+    "font-family-no-duplicate-names": true,
+    "font-family-no-missing-generic-family-keyword": true,
+    "function-calc-no-unspaced-operator": true,
+    "no-duplicate-selectors": true,
+    "property-no-unknown": [true, {
+      "ignoreProperties": ["BACKGROUND-image", "LEFT"]
+    }],
+    "selector-pseudo-class-no-unknown": true,
+    "selector-type-no-unknown": true,
+    "unit-no-unknown": true,
+    "max-nesting-depth": 3,
+    "selector-max-id": 0,
+    "selector-max-type": 3,
+    "selector-max-universal": 1,
+    "selector-no-qualifying-type": null,
+    "declaration-no-important": null,
+    "no-descending-specificity": null
+  }
+}

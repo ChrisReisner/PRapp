@@ -1,0 +1,16 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+<SelectDialog
+		id="selectDialog"
+		title=""
+		items="{/SexCollection}"
+		search=".onValueSexHelpSearch"
+		confirm=".onValueSexHelpClose"
+		cancel=".onValueSexHelpClose">
+		<StandardListItem
+			icon="{SexPicUrl}"
+			iconDensityAware="false"
+			iconInset="false"
+			title="{Name} {key} "
+			description="{PoodleCheckInSex}" />
+	</SelectDialog>
+</core:FragmentDefinition>

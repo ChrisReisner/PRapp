@@ -1,0 +1,138 @@
+specVersion: '3.2'
+metadata:
+  name: prapp
+type: application
+framework:
+  name: OpenUI5
+  version: "1.141.0"
+  libraries:
+    - name: sap.f
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ui.layout
+    - name: sap.tnt
+    - name: themelib_sap_horizon
+#    - name: themelib_sap_belize
+    - name: themelib_sap_fiori_3
+#    - name: sap.ushell
+    
+builder:
+  resources:
+    excludes:
+      - "**/test/**"
+      - "**/node_modules/**"
+     # - "**/localService/**"
+      - "**/resources/**"
+#      - "**/view/*fragment.xml"
+
+  #customTasks:
+    # babel
+    # - name: ui5-task-babel
+    #   afterTask: replaceVersion
+    # copy-shim-resources
+  #   - name: ui5-task-copy-shim-resources
+  #     afterTask: ui5-task-babel
+  #     configuration:
+  #       paths:
+  #         - "/resources/thirdparty/core-js-bundle/minified.js"
+  #         - "/resources/thirdparty/regenerator-runtime/runtime.js"
+  # # customTasks:
+  #   - name: ui5-task-minify-xml
+  #     afterTask: replaceVersion
+  #     configuration:
+  #       minifyOptions:
+  #         removeComments: true
+  #         collapseEmptyElements: true
+  #         collapseWhitespaceInAttributeValues: true
+  #         # ... further minify-xml attributes
+  #       fileExtensions:
+  #       - "xml"
+  #       - "edmx"
+  #       excludePatterns:
+  #       - "lib/"
+  #       - "**/view/*fragment.xml"
+  #       - "another/dir/in/webapp"
+  #       - "yet/another/dir"
+
+  #resources   
+    #excludes:
+      # You can specify paths relative to the configured "webapp" directory
+      #Das verwenden führt doch zu einem Minimize ? 
+      #- "mockServer.html"
+      # When defining absolute paths, make sure to specify the namespace plus the "/resources/" prefix
+      # b- "/resources/my/project/namespace/test/**"
+#    customTasks:
+#    - name: ui5-tooling-modules-task
+
+
+#server:
+ # customMiddleware:
+   # livereload
+    # - name: fiori-tools-appreload
+    #   afterMiddleware: compression
+    #   configuration:
+    #     ext: html,js,json,xml,properties,change
+    # # service proxy
+    # - name: ui5-middleware-http-proxy
+    #   mountPath: /v2/admin
+    #   afterMiddleware: compression
+    #   configuration:
+    #     baseUrl: http://localhost:4004
+    #     path: /v2/admin
+   # - name: prmiddle
+   #   mountPath: /lib
+    #  beforeMiddleware: serveResources
+
+
+# server:
+# customMiddleware:
+#   - name: ui5-middleware-ui5
+#     afterMiddleware: compressionui5-task-babel
+
+ # customMiddleware:
+  #- name: ui5-proxy-middleware
+  #  afterMiddleware: compression
+  #  configuration:
+  #    ui5:
+  #    - path: /resources2
+  #      url: https://ui5.sap.com
+  #    - path: /test-resources
+  #      url: https://ui5.sap.com   
+ #  - name: ui5-tooling-modules-middleware
+#  afterMiddleware: compression
+
+
+
+ # - name: ui5-middleware-servestatic
+ #   afterMiddleware: compression
+ #   mountPath: /resources
+ #   configuration:
+  #    rootPath: "/Users/Me/upkg/sapui5-runtime-1.70/resources"        
+
+---
+specVersion: '2.1'
+kind: extension
+type: project-shim
+metadata:
+  name: npm # this can be your project shim name
+shims:
+  configurations:
+    pdf-creator-node:
+      specVersion: '3.0'
+      type: module # Use module type
+      metadata:
+        name: pdf-creator-node
+      resources:
+        configuration:
+          paths:
+            /resources/npm/pdf-creator-node/: ''  # location where modules are stored
+   
+    moment: # name as defined in package.json
+      specVersion: '3.0'
+      type: module # Use module type
+      metadata:
+        name: moment
+      resources:
+        configuration:
+          paths:
+            /resources/thirdparty/moment/: ''  # location where modules are stored

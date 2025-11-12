@@ -1,0 +1,8 @@
+# Custom middleware extension as part of your project
+specVersion: "3.2"
+kind: extension
+type: server-middleware
+metadata:
+  name: ptmiddle
+middleware:
+  path: binwww/server.js

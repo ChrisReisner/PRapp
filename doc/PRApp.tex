@@ -1,0 +1,336 @@
+\listfiles
+%\RequirePackage{snapshot}
+\documentclass[fontsize=11pt,paper=a4,index=totoc,listof=totoc, headinclude]{scrreprt}
+%\documentclass[]{scrreprt}scrbook
+%----------------------------- UsePackages ------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[]{graphicx}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[german]{varioref}
+%\usepackage{picinpar}
+\usepackage[ngerman]{babel} 
+\usepackage{makeidx}
+\usepackage{index} % index muss nach make idx aufgelistet sein
+%\usepackage{flafter}
+%\usepackage{float}
+\usepackage[extendedchars, encoding, filenameencoding=latin1,  multidot, space]{grffile}
+\usepackage{amsmath,amssymb,latexsym}
+\usepackage{cmap}
+\usepackage[pdftex,colorlinks=true,urlcolor=blue,ngerman]{hyperref}
+%--------------- Einbinden von PDF -----------
+\usepackage{pdfpages}
+%\includepdf[frame=false,templatesize={4cm}{4cm}, scale=0.8, linktodoc=true,pages=1]{Bildquellen/Tiger.ai}
+%--------------- Ende - Einbinden von PDF -----------
+%\usepackage{floatflt}
+%\usepackage{attachfile}
+\usepackage{fancybox} % für Syntax
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{cooltooltips}
+%\usepackage{pstricks}
+%Lösungsansatz für auto-pstpdf funktioniert nicht \usepackage{lmodern}
+%\usepackage[off]{auto-pst-pdf}
+%\usepackage{exceltex}
+\usepackage{tocvsec2}
+\usepackage[  %toc,
+counter=page,acronym=true,nonumberlist]{glossaries}
+\usepackage[printonlyused,withpage]{acronym}
+\usepackage{flowfram}
+\usepackage{multicol}
+
+%\usepackage[table]{xcolor}
+\usepackage{color}
+%\usepackage{fancyheadings}
+%\usepackage{fancyheadr}
+% Class scrreprt Warning: Usage of package `fancyhdr' together
+% (scrreprt) with a KOMA-Script class is not recommended.
+%\usepackage{fancyhdr} % für Kopf und Fusszeilen 
+%\usepackage{scrlayer-scrpage}
+%\usepackage{interactiveworkbook}
+%\usepackage[nochapter]{vhistory}
+\usepackage{tikz}
+
+
+%--------------- Pictures -----------
+\usepackage{wrapfig}
+%	\begin{figwindow}[1,r,{
+%	\includegraphics[width=0.1\textwidth]{Architektur/walhall/zebra.png}
+%	},{zebra}]
+%	blabla
+%	\end{figwindow}
+%--------------- Ende Pictures -----------
+\graphicspath{ {../bilder/} }
+
+%----------------------------- end UsePackages
+
+% ---------------------- environment sybox --------------------
+\fboxsep1.36mm%
+\definecolor{g1}{gray}{0.92}%
+\newsavebox{\syntaxbox}%
+\newenvironment{sybox}%
+	{\begin{lrbox}{\syntaxbox}%
+	\begin{minipage}{12.5cm}}%
+	{\end{minipage}%
+	\end{lrbox}%
+	{\fcolorbox{black}{g1}%
+	{\parbox{12.5cm}{\usebox{\syntaxbox}\hfill\hbox{}}}}}
+%----------------- end environment sybox --------------------
+\usepackage{geometry}
+\geometry{
+%   showframe,
+   papersize={190mm,280mm},
+   includeheadfoot,
+   top = 20mm,
+   left = \dimexpr28mm+2mm\relax,
+   right = 28mm,
+   lines = 45,
+   headsep = \baselineskip,
+   footskip = \dimexpr2\baselineskip+3mm\relax,
+}
+\usepackage{scrlayer-scrpage}
+ 
+\clearpairofpagestyles
+ 
+\setkomafont{pageheadfoot}{\sffamily\footnotesize}
+\setkomafont{pagehead}{\bfseries}
+\setkomafont{pagination}{}
+\KOMAoptions{
+   headsepline = true,
+   footsepline = true,
+   plainfootsepline = true,
+}
+
+\automark[chapter]{chapter}
+
+\ohead{\headmark}
+\ifoot{\today}
+\ihead{\thechapter.\thesubsection}
+\ofoot*{Seite~\pagemark}
+%Fancy wurde rausgeschmissen 
+
+%\fancypagestyle{plain}{%
+%\fancyhf{} % clear all header and footer fields
+%\fancyfoot[L]{\today} % except the center
+%\fancyfoot[C]{\bfseries \thepage} % except the center
+%\fancyfoot[R]{\thechapter.\thesubsection}
+%\renewcommand{\headrulewidth}{0pt}
+%\renewcommand{\footrulewidth}{0pt}
+%}
+
+%\rhead[]{\includegraphics[scale=0.5]{Bilder/saplogoklein.jpg}} 
+%\lhead[]{test}
+%\chead{}
+%\rfoot{{} \thechapter.\thesubsection} 
+%\lfoot[{\today}]{\today} 
+%\cfoot{ioihoi}
+%\setlength{\headrulewidth}{0.4pt}%\setlength{\footrulewidth}{0.4pt}
+%-----------captions ------------------------
+%% Label format
+%\DeclareCaptionLabelFormat{custom}
+%{%
+%      #1 \textbf{(#2)}
+%}
+%% Separator style
+%\DeclareCaptionLabelSeparator{custom}{--}
+%
+%\DeclareCaptionFormat{custom}
+%{%
+%    \textbf{#1#2}\textit{\small #3}
+%}
+
+%\captionsetup{format=custom, margin=10pt,font=small,labelfont=bf}
+\captionsetup{margin=20pt,font=small,labelfont=bf}
+%----------------------------- Declarations -------
+\hypersetup{
+pdftitle={PRApp Dokumentation},
+pdfauthor={Chris. Reisner},
+colorlinks=true, 
+urlcolor=blue
+}
+%------------flowfram ----------------
+%makethumbtabs[<y offset>]{<height>}[<section type>}
+%\makethumbtabs[7cm]{8cm}
+%\enableminitoc[<section type>].
+%\enableminitoc
+%\thumbtabwidth{5cm}
+%\thumbtabindex
+%\appenddfminitoc*
+
+%------------ Indizies ----------------
+\makeindex 
+
+
+%//Ovale keys ----------------------
+\newbox\mybox%
+	\newcount\laenge%
+	\newcount\laengehalbe%
+	\newcommand{\keys} [1] {%
+	\setbox\mybox=%
+	\hbox{\footnotesize #1}%
+	\laenge=\wd\mybox%
+	\advance\laenge by 370000%
+	\laengehalbe=\laenge%
+	\divide \laengehalbe by 2%
+	\unitlength 1sp%
+	\begin{picture} (\laenge,600000)(0, 140000)%
+	%oval zeichnen 
+	\put(\laengehalbe, 300000){\oval(\laenge,600000)}%
+	%gespeicherte Box in diesem Oval ausgeben
+	\put(185000, 140000){\unhbox\mybox}%
+\end{picture}}
+%// end Ovale keys ----------------------
+
+
+
+%----------------------------- Präambel -------
+
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{3}
+
+%---------------begin Document -----------------
+\begin{document}
+
+\begin{titlepage}
+	\begin{center}
+		\begin{flushright}
+			\includegraphics[width=2.5cm,height=3.5cm]{pudelrennen.png}
+			\textbf{\\[-1mm]
+				Christian \\Reisner\\[-1mm]
+			}
+		\end{flushright}
+		\vspace{-20mm}
+		\begin{flushleft}
+			% \medskip
+			%\includegraphics[scale=.66]{Bilder/xxx.jpg}
+		\end{flushleft}
+		\hbox{}
+		\vfill
+		{\huge\bfseries Poodle Race App\par}
+		\vskip 1cm
+		\textbf{Doku für die Unterstützungsapp für Poodle Rennen}\\
+		Version 0.01
+		\vskip 1.5cm
+		\vskip 1.5em
+		\begin{tabular}{ll}
+			Stand:              & 12.08.2024 \\
+			letzte Generierung: & \today     \\
+		\end{tabular}
+	\end{center}
+	\vfill
+\end{titlepage}
+
+\tableofcontents
+\chapter{Einleitung}
+\label{sec:Introduction}
+
+Diese Anleitung beschreibt den Aufbau, die Nutzung und die Wartung der Poodel Race app. Es handelt sich um eine Anwendung, die mit neusten Technologien erstellt die Organistation und die Durchführung eines Pudel Rennens unterstützen kann.
+\part{Technik}
+\chapter{Technik Architektur}
+\label{sec:Architecture}
+
+Die App wird auf der basis von UI% entwickelt . Sie soll den Veranstaltern eines PudelRennens helfen die Verwaltung durchzuführen. 
+Dazu müssen mehrere MEnschen gemeinsam auf die Anwendung zugreifen können.
+Eine Informationsmöglichkeit für Kunden sollte es auch geben.
+
+\section{Das Rennequipment}
+\label{sec:Rennequipment}
+
+\subsection{Die zentrale Recheneinheit}
+\label{sec:RASPI}
+
+Als Anwendungsserver wird ein  RASPi als preiswerte Serverlösung verwendet. 
+
+\begin{minipage} [c] {0.6\textwidth}
+\begin{tabular}{|l|l|}
+\hline 
+OS & RASPI \\
+\hline 
+RASPI USER    & pudel \\
+\hline 
+User Passwort &  ???  \\
+\hline 
+\end{tabular} 
+\end{minipage}
+
+\subsection{Der Wlan Router}
+\label{sec:WLANRouter}
+
+Zum Aufbau einer Verbindung zu mobilen Erfassungsgeräten wird ein WLANRouter eingesetzt.
+Die Besonderheit ist das kein Internetzugang verfügbar ist.
+
+\begin{minipage} [c] {0.6\textwidth}
+\begin{tabular}{|l|l|}
+\hline 
+Hersteller &  TP-Link  \\
+\hline 
+Modell&  TL-WR841N\\
+\hline 
+Händler  &  Amazon\\
+\hline 
+Kaufdatum:& 2023   \\ 
+\hline 
+Seriennummer & 2238059003554 \\
+\hline 
+SSID & DPKMannheim \\
+\hline 
+ PIN & 14461743 \\
+\hline 
+\end{tabular} 
+\end{minipage}
+
+Es ist noch zu beweisen, dass die Entfernung Verbindungen aufbauen kann. 
+
+\subsection{Der Drucker}
+\label{sec:Drucker}
+zum Online Drucken der Urkunden.
+
+
+\section{Optionales} 
+\label{sec:Optionales}
+\subsection{Der Beamer}
+\label{sec:Beamer}
+zur Präsentation kann ein BEAMER eingesetzt werden, der direkt am RASPI angeschlossen einen aktuellen Stand des Rennens wiedergibt. 
+
+\subsection{Der Beamer}
+\label{sec:BeamerLeinwand}
+
+Als mögliche Verbesserung des BeamerBildes steht eine Beamer Leinwand DBESV010 zur Verfügung 
+
+
+
+\section{Die Entwicklungsumgebung}
+\part{Anleitung }
+
+
+Installation der SAP UI5 Helper
+Tooling 
+
+\href{htps://sap.github.io/ui5-tooling}
+npm install --global @ui5/cli
+
+Aufbau der Komponenten
+
+Verbindungen aufbauen 
+Starten der Lösung
+
+Anmeldungen erfassen
+
+Rennstart 
+
+Zeitmessung der Läufe 
+
+Auswertung
+
+Siegerehrung 
+
+zur Siegerehrung werden Urkunden gedruckt
+
+
+
+
+
+
+
+\end{document}

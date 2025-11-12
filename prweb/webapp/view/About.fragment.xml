@@ -1,0 +1,39 @@
+<core:FragmentDefinition xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+
+    <Dialog id="aboutDialog" title="About this app">
+        <content>
+            <VBox alignItems="Start" class="sapUiSmallMargin">
+                <Label text="{about>/appName}" />
+                <Label text="{about>/applicationName}" />
+                <Label text="Version : {about>/version}" />
+                <Label text="Stand : {about>/date}" />
+                <Label text="BuildNummer : {about>/build}" />
+                <Label text="Author: {about>/developed}" />
+                	<VBox alignItems="Center">
+						<Image
+							load=".onLoad"
+							error=".onError"
+							src="./mimes/images/about.png"
+							height="256px"
+							width="384px">
+							<layoutData>
+								<FlexItemData growFactor="1" />
+							</layoutData>
+						</Image>
+
+						<IllustratedMessage
+							description="Image was not found"
+							title="Not Found"
+							illustrationType="sapIllus-ErrorScreen"
+							visible="false">
+						</IllustratedMessage>
+					</VBox>
+                
+            </VBox>
+        </content>
+        <beginButton>
+            <Button text="Close" press="onCloseAboutDialog" />
+        </beginButton>
+    </Dialog >
+</core:FragmentDefinition>

@@ -1,0 +1,208 @@
+{
+	"_version": "1.58.0",
+	"sap.app": {
+		"id": "com.supersoft1984.prapp",
+		"type": "application",
+		"i18n": {
+			"bundleUrl": "i18n/i18n.properties",
+			"supportedLocales": [
+				"de"
+			],
+			"fallbackLocale": "de"
+			
+		},
+		"title": "Pudel Rennen",
+		"description": "Pudel Rennen App",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"dataSources": {
+			"poodleRemote": {
+				"uri": "/",
+				"type": "OData",
+				"settings": {
+					"odataVersion": "2.0",
+					"localUri": "localService/metadata.xml"
+				}
+			}
+		}
+
+
+
+
+	},
+	"sap.ui": {
+		"technology": "UI5",
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		}
+	},
+	"sap.ui5": {
+		"rootView": {
+			"viewName": "com.supersoft1984.prapp.view.App",
+			"type": "XML",
+			"async": true,
+			"id": "app"
+		},
+		"dependencies": {
+			"minUI5Version": "1.98.0",
+			"libs": {
+				"sap.m": {},
+				"sap.ui.layout": {},
+				"sap.ui.core": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"handleValidation": true,
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "com.supersoft1984.prapp.i18n.i18n",
+					"supportedLocales": [
+						""
+					],
+					"fallbackLocale": ""
+				}
+			},
+			"poodle": {
+				"dataSource": "poodleRemote"
+			},
+			"about": {
+				"type": "sap.ui.model.json.JSONModel",
+				"settings": {},
+				"uri": "./model/about.json",
+				"preload": false
+			}
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"type": "View",
+				"viewType": "XML",
+				"path": "com.supersoft1984.prapp.view",
+				"controlId": "app",
+				"controlAggregation": "pages",
+				"transition": "slide",
+				"bypassed": {
+					"target": "notFound"
+				},
+				"async": true
+			},
+			"routes": [
+				{
+					"pattern": "",
+					"name": "appHome",
+					"target": "home"
+				},
+				{
+					"name": "Game",
+					"pattern": "game",
+					"target": [
+						"Game"
+					]
+				},
+				{
+					"name": "Detail",
+					"pattern": "detail",
+					"target": [
+						"Detail"
+					]
+				},
+				{
+					"name": "CheckIn",
+					"pattern": "checkIn",
+					"target": [
+						"CheckInTarget"
+					]
+				},
+				{
+					"name": "Poodles",
+					"pattern": "poodles",
+					"target": [
+						"PoodlesTarget"
+					]
+				},
+				{
+					"name": "Race",
+					"pattern": "race",
+					"target": [
+						"RaceTarget"
+					]
+				},
+				{
+					"name": "Result",
+					"pattern": "result",
+					"target": [
+						"ResultTarget"
+					]
+				},
+				{
+					"name": "Docs",
+					"pattern": "docs",
+					"target": [
+						"DocsTarget"
+					]
+				},
+				{
+					"name": "V",
+					"pattern": "V",
+					"target": [
+						"V"
+					]
+				}
+			],
+			"targets": {
+				"home": {
+					"id": "home",
+					"name": "Home",
+					"level": 1
+				},
+				"game": {
+					"id": "game",
+					"name": "Game",
+					"level": 1
+				},
+				"CheckInTarget": {
+					"viewId": "CheckIn",
+					"viewName": "CheckIn"
+				},
+				"PoodlesTarget": {
+					"viewId": "Poodles",
+					"viewName": "Poodles"
+				},
+				"RaceTarget": {
+					"viewId": "Race",
+					"viewName": "Race"
+				},
+				"ResultTarget": {
+					"viewId": "Result",
+					"viewName": "Result"
+				},
+				"DocsTarget": {
+					"viewId": "Docs",
+					"viewName": "Docs"
+				},
+				"DetailTarget": {
+					"viewId": "Detail",
+					"viewName": "Detail"
+				},
+				"notFound": {
+					"id": "notFound",
+					"name": "NotFound",
+					"transition": "show"
+				},
+				"V": {
+					"id": "V",
+					"name": "V",
+					"transition": "V"
+				}
+			}
+		}
+	}
+}
