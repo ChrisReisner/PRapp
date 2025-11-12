@@ -1,7 +1,11 @@
 bin/
-node_modules/
+bak/
+bilder/
+conf/
 dist/
+node_modules/
 output/
+prout/
 package-lock.json
 webapp/npm/
 example/
@@ -14,6 +18,11 @@ prmiddle/binwww/resources/
 prmiddle/binwww/webapp/
 prout/
 
+build.xml
+.ant-targets*.xml
+walhall.properties
+
+*.db
 *.idx
 *.log
 *.gz
@@ -21,3 +30,6 @@ prout/
 *.out
 *.aux
 
+prmiddle/pnpm-lock.yaml
+prmiddle/spec/openapi.yaml
+prmiddle/binwww/.env
